@@ -15,7 +15,7 @@
         v-if="mapboxSearchResults"
       >
         <p v-if="searchError">
-          Sorry, somethign went wrong, please try again.
+          Sorry, something went wrong, please try again.
         </p>
         <p v-if="!searchError && mapboxSearchResults.length === 0">
           No results match your query, try a different search term.

@@ -106,6 +106,7 @@
 <script setup>
 import axios from 'axios';
 import { useRoute, useRouter } from 'vue-router';
+import { removeCityById } from '../utils/cityStorage';
 
 const openWeatherMapAPIKey = import.meta.env.VITE_OPENWEATHERMAP_API_KEY || '';
 const route = useRoute();
@@ -154,9 +155,7 @@ const weatherData = await getWeatherData()
 
 const router = useRouter();
 const removeCity = () => {
-  const cities = JSON.parse(localStorage.getItem("savedCities")) || [];
-  const updatedCities = cities.filter(city => city.id !== route.query.id);
-  localStorage.setItem("savedCities", JSON.stringify(updatedCities));
+  removeCityById(route.query.id);
   router.push({ name: 'home' });
 }
 

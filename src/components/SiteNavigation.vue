@@ -21,6 +21,12 @@
           v-if="route.query.preview"
         >
         </i>
+        <i
+            class="fa-solid fa-trash mt-1.5 cursor-pointer duration-150 hover:text-red-500"
+            v-else-if="!route.query.preview && route.query.id"
+            @click="removeCity"
+        >
+        </i>
       </div>
 
       <BaseModal 
@@ -64,6 +70,7 @@
 
 <script setup>
 import { RouterLink, useRoute, useRouter } from "vue-router";
+import { removeCityById } from '../utils/cityStorage';
 import BaseModal from "./BaseModal.vue";
 import { ref } from "vue";
 import { uid } from "uid";
@@ -97,5 +104,10 @@ const addCity = () => {
 const modalActive = ref(false);
 const toggleModal = () => {
   modalActive.value = !modalActive.value;
+};
+
+const removeCity = () => {
+  removeCityById(route.query.id);
+  router.push({ name: 'home' });
 };
 </script>
