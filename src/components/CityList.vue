@@ -45,8 +45,6 @@ const getCities = async () => {
     weatherData.forEach((data, index) => {
       savedCities.value[index].weather = data.data;
     })
-
-    console.log(savedCities.value);
   }
 };
 await getCities();
